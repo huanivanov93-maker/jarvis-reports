@@ -1,734 +1,422 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Медиаплан & Маркетинг-стратегия | Legal Telegram Mini App</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #0a0c10;
-            --bg-secondary: #12161f;
-            --bg-card: #181e2b;
-            --bg-card-hover: #1f2738;
-            --accent: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.25);
-            --accent-emerald: #10b981;
-            --accent-purple: #8b5cf6;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border: #232d3f;
-            --border-highlight: #334155;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding: 32px 20px;
-        }
-
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-        }
-
-        header {
-            margin-bottom: 40px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .badge-live {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--accent-emerald);
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-        }
-
-        .badge-live::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--accent-emerald);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-emerald);
-        }
-
-        h1 {
-            font-size: 32px;
-            font-weight: 800;
-            margin-top: 10px;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #fff 40%, #94a3b8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 16px;
-            margin-top: 6px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-            margin-bottom: 36px;
-        }
-
-        .stat-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--accent);
-        }
-
-        .stat-val {
-            font-size: 28px;
-            font-weight: 700;
-            font-family: 'JetBrains Mono', monospace;
-            color: #fff;
-            margin-top: 6px;
-        }
-
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .nav-tabs {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 12px;
-            overflow-x: auto;
-        }
-
-        .tab-btn {
-            background: transparent;
-            color: var(--text-muted);
-            border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 14px;
-            white-space: nowrap;
-        }
-
-        .tab-btn.active, .tab-btn:hover {
-            background: var(--bg-card);
-            color: #fff;
-            border: 1px solid var(--border-highlight);
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .channel-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 24px;
-            margin-bottom: 20px;
-            transition: border-color 0.2s, transform 0.2s;
-        }
-
-        .channel-card:hover {
-            border-color: var(--border-highlight);
-            transform: translateY(-2px);
-        }
-
-        .channel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .channel-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .channel-title h3 {
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .tag {
-            font-size: 12px;
-            padding: 3px 10px;
-            border-radius: 6px;
-            font-weight: 600;
-            background: rgba(59, 130, 246, 0.15);
-            color: var(--accent);
-            border: 1px solid rgba(59, 130, 246, 0.3);
-        }
-
-        .metrics-row {
-            display: flex;
-            gap: 20px;
-            background: var(--bg-card);
-            padding: 12px 18px;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        .metric-item {
-            font-size: 13px;
-        }
-
-        .metric-item span {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 600;
-            color: #fff;
-        }
-
-        .pitch-box {
-            background: #0d1117;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px;
-            margin-top: 14px;
-            position: relative;
-        }
-
-        .pitch-label {
-            font-size: 12px;
-            text-transform: uppercase;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .copy-btn {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .copy-btn:hover {
-            background: #2563eb;
-        }
-
-        .pitch-text {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 13px;
-            color: #cbd5e1;
-            white-space: pre-wrap;
-            line-height: 1.5;
-        }
-
-        .contact-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(139, 92, 246, 0.15);
-            color: #c084fc;
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            border: 1px solid rgba(139, 92, 246, 0.3);
-        }
-
-        .contact-pill:hover {
-            background: rgba(139, 92, 246, 0.25);
-        }
-
-        /* Calculator Styles */
-        .calc-wrapper {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 28px;
-        }
-
-        .calc-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
-        }
-
-        @media (max-width: 768px) {
-            .calc-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .input-group input {
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px 16px;
-            color: #fff;
-            font-size: 16px;
-            font-family: 'JetBrains Mono', monospace;
-            outline: none;
-        }
-
-        .input-group input:focus {
-            border-color: var(--accent);
-        }
-
-        .calc-results {
-            background: var(--bg-card);
-            border: 1px solid var(--border-highlight);
-            border-radius: 14px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-around;
-        }
-
-        .result-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .result-row:last-child {
-            border-bottom: none;
-        }
-
-        .result-val {
-            font-size: 20px;
-            font-weight: 700;
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--accent-emerald);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Mini App — Маркетинговая стратегия и база размещений</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #0b0f19; color: #f3f4f6; }
+    .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glass-card:hover { border-color: rgba(99, 102, 241, 0.4); box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.15); }
+    .gradient-text { background: linear-gradient(135deg, #60a5fa 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
 </head>
-<body>
-    <div class="container">
-        <header>
-            <div>
-                <span class="badge-live">JARVIS STRATEGY & MEDIA HUB</span>
-                <h1>Go-to-Market План: Legal Telegram Mini App</h1>
-                <p class="subtitle">Аудит релевантных каналов, YouTube-инфлюенсеров, прямые контакты админов и калькулятор юнит-экономики трафика</p>
-            </div>
-            <div>
-                <span style="font-size: 13px; color: var(--text-muted); font-family: 'JetBrains Mono';">Обновлено: 15.12.2026</span>
-            </div>
-        </header>
-
-        <!-- Stats Overview -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-label">Отобрано площадок</div>
-                <div class="stat-val">5 каналов + YT</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Суммарный охват 1 поста</div>
-                <div class="stat-val">~32 000+ views</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Средний расчетный CPM</div>
-                <div class="stat-val">1 150 ₽</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Тестовый бюджет</div>
-                <div class="stat-val">35 000 - 50 000 ₽</div>
-            </div>
+<body class="p-4 md:p-8 min-h-screen">
+  <div class="max-w-7xl mx-auto space-y-8">
+    
+    <!-- Хедер -->
+    <header class="glass-card rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-3">
+          <i class="fa-solid fa-robot"></i> Jarvis CMO Engine • 2026
         </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Маркетинговая стратегия <span class="gradient-text">Legal Mini App</span></h1>
+        <p class="text-gray-400 mt-2 text-sm md:text-base">Каналы дистрибуции в Telegram & YouTube, прямые контакты админов, драфты офферов и юнит-экономика.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#calculator" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition flex items-center gap-2 shadow-lg shadow-indigo-600/30">
+          <i class="fa-solid fa-calculator"></i> Юнит-экономика
+        </a>
+        <a href="#channels" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-medium text-sm transition border border-gray-700 flex items-center gap-2">
+          <i class="fa-solid fa-bullhorn"></i> К площадкам
+        </a>
+      </div>
+    </header>
 
-        <!-- Navigation Tabs -->
-        <div class="nav-tabs">
-            <button class="tab-btn active" onclick="switchTab('tg-channels')">📱 Telegram Каналы (Проверенные)</button>
-            <button class="tab-btn" onclick="switchTab('youtube')">🎥 YouTube & Подкасты</button>
-            <button class="tab-btn" onclick="switchTab('pitches')">✍️ Библиотека Питчей</button>
-            <button class="tab-btn" onclick="switchTab('calculator')">🧮 Калькулятор Экономики</button>
-            <button class="tab-btn" onclick="switchTab('guerrilla')">⚡ Партизанский маркетинг & ASO</button>
-        </div>
-
-        <!-- TAB 1: Telegram Channels -->
-        <div id="tg-channels" class="tab-content active">
-
-            <!-- Card 1 -->
-            <div class="channel-card">
-                <div class="channel-header">
-                    <div class="channel-title">
-                        <h3>Норм работа (@normrabota)</h3>
-                        <span class="tag">Фриланс & Удаленка</span>
-                    </div>
-                    <a href="https://t.me/an_st" target="_blank" class="contact-pill">Админ: @an_st</a>
-                </div>
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 14px;">
-                    Один из крупнейших и самых живых каналов по удаленной работе, фрилансу и вакансиям в диджитале. Аудитория ежедневно сталкивается с рисками невыплаты гонораров и составлением договоров ГПХ / с самозанятыми.
-                </p>
-                <div class="metrics-row">
-                    <div class="metric-item">Подписчики: <span>77.8K</span></div>
-                    <div class="metric-item">Охват поста: <span>17 600 views</span></div>
-                    <div class="metric-item">ER (охват): <span>22.6% (очень высокий)</span></div>
-                    <div class="metric-item">Ориентир цены: <span>~18 000 - 24 000 ₽</span></div>
-                </div>
-                <div class="pitch-box">
-                    <div class="pitch-label">
-                        <span>Рекомендуемый питч админу</span>
-                        <button class="copy-btn" onclick="copyText('pitch-1')">Копировать питч</button>
-                    </div>
-                    <div id="pitch-1" class="pitch-text">Приветствую! У вас сильное комьюнити спецов на фрилансе и удаленке, для которых главная головная боль — чтобы заказчик не кинул с оплатой и как безопасно оформить самозанятость.
-
-Мы запустили Legal Mini App прямо в Telegram: бот за 1 минуту генерит юридически выверенный договор оказания услуг с самозанятым / фрилансером, проверяет риски и формирует акты без юристов и бумажной волокиты. 
-
-Хотим залететь к вам с полезным нативным постом в формате: «3 строчки в договоре, которые спасут деньги фрилансера + чеклист и бесплатный генератор договора прямо в боте». 
-
-Подскажите актуальный прайс на нативный пост и ближайшие свободные слоты на этой/следующей неделе?</div>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="channel-card">
-                <div class="channel-header">
-                    <div class="channel-title">
-                        <h3>DNative — блог Ткачука (@dnative)</h3>
-                        <span class="tag">Digital, SMM & Маркетинг</span>
-                    </div>
-                    <a href="https://t.me/denominant" target="_blank" class="contact-pill">Админ: @denominant</a>
-                </div>
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 14px;">
-                    Авторитетный канал Алексея Ткачука о диджитал-рынке, SMM и фрилансе. Читают миддлы, сеньоры, владельцы микро-агентств и самозанятые специалисты, которым критически важны NDA и передача авторских прав.
-                </p>
-                <div class="metrics-row">
-                    <div class="metric-item">Подписчики: <span>73.6K</span></div>
-                    <div class="metric-item">Охват поста: <span>7 800 views</span></div>
-                    <div class="metric-item">ER (охват): <span>10.6%</span></div>
-                    <div class="metric-item">Ориентир цены: <span>~10 000 - 15 000 ₽</span></div>
-                </div>
-                <div class="pitch-box">
-                    <div class="pitch-label">
-                        <span>Рекомендуемый питч админу</span>
-                        <button class="copy-btn" onclick="copyText('pitch-2')">Копировать питч</button>
-                    </div>
-                    <div id="pitch-2" class="pitch-text">Алексей, добрый день! 
-
-Слежу за блогом, особенно откликаются темы цивилизованного рынка услуг и взаимодействия маркетологов с клиентами. 
-
-Мы сделали Legal Mini App внутри Telegram — решение для digital-специалистов, таргетологов и агентств: быстрый конструктор договоров на SMM/трафик с чётким NDA, фиксацией KPI, актами и передачей авторских прав на креативы прямо из мессенджера.
-
-Хотели бы разместить нативный пост или экспертную интеграцию с разбором судебного кейса о нарушении авторских прав маркетолога. Сориентируйте, пожалуйста, по условиям и свободным датам?</div>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="channel-card">
-                <div class="channel-header">
-                    <div class="channel-title">
-                        <h3>Типичный программист (@tproger_official)</h3>
-                        <span class="tag">IT, Инди-хакеры & Разработка</span>
-                    </div>
-                    <a href="https://t.me/tproger_sales_bot" target="_blank" class="contact-pill">Бот размещения: @tproger_sales_bot</a>
-                </div>
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 14px;">
-                    Огромная IT-аудитория разработчиков. Часть из них пилит пет-проекты, работает на субподрядах и фрилансе, где вечные проблемы: не подписали ТЗ, клиент отказывается платить, либо требуют исходный код без финальной оплаты.
-                </p>
-                <div class="metrics-row">
-                    <div class="metric-item">Подписчики: <span>78.0K</span></div>
-                    <div class="metric-item">Охват поста: <span>4 100 views</span></div>
-                    <div class="metric-item">ER (охват): <span>5.2%</span></div>
-                    <div class="metric-item">Ориентир цены: <span>~5 000 - 8 000 ₽</span></div>
-                </div>
-                <div class="pitch-box">
-                    <div class="pitch-label">
-                        <span>Рекомендуемый питч админу</span>
-                        <button class="copy-btn" onclick="copyText('pitch-3')">Копировать питч</button>
-                    </div>
-                    <div id="pitch-3" class="pitch-text">Привет, команда Tproger!
-
-Хотим предложить интеграцию для разработчиков-фрилансеров и создателей пет-проектов. Мы разработали Legal TMA (Telegram Mini App), который закрывает юридическую рутину девелопера: шаблоны договоров на заказную разработку ПО, жесткое ТЗ, этапы приемки кода и NDA. Всё открывается прямо внутри Telegram без сторонних сервисов.
-
-Формат: практичный пост-гайд «Как разработчику защитить свой код до оплаты: 3 критические ошибки в договоре на разработку». Готовы обсудить размещение через ваш сейлз-бот или менеджера.</div>
-                </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="channel-card">
-                <div class="channel-header">
-                    <div class="channel-title">
-                        <h3>Русский Венчур (@rus_ven)</h3>
-                        <span class="tag">Стартапы, Фаундеры & Инвестиции</span>
-                    </div>
-                    <a href="https://t.me/t_dary" target="_blank" class="contact-pill">Админ: @t_dary</a>
-                </div>
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 14px;">
-                    Канал для основателей стартапов, инвесторов и продуктовых команд. Аудитории нужны юридические документы: Term Sheet, опционы, соглашения между кофаундерами (Partnership Agreement) и оферты для сервисов.
-                </p>
-                <div class="metrics-row">
-                    <div class="metric-item">Подписчики: <span>28.5K</span></div>
-                    <div class="metric-item">Охват поста: <span>1 800 views</span></div>
-                    <div class="metric-item">ER (охват): <span>6.3%</span></div>
-                    <div class="metric-item">Ориентир цены: <span>~3 000 - 4 500 ₽</span></div>
-                </div>
-                <div class="pitch-box">
-                    <div class="pitch-label">
-                        <span>Рекомендуемый питч админу</span>
-                        <button class="copy-btn" onclick="copyText('pitch-4')">Копировать питч</button>
-                    </div>
-                    <div id="pitch-4" class="pitch-text">Дарья, добрый день! 
-
-Вижу живой интерес вашей аудитории к запуску стартапов и ранним раундам. Мы сделали Legal Mini App для фаундеров ранней стадии — бот позволяет за считанные минуты собрать базовый юридический фундамент проекта: фаундерские соглашения, NDA для питчей, трудовые договоры и пользовательские соглашения (Terms of Service / Privacy Policy).
-
-Хотим протестировать интеграцию в формате кейса: «Сколько стартапов развалилось из-за отсутствия соглашения между основателями на старте + инструмент для сборки документов в 1 клик». 
-
-Подскажите стоимость и свободные даты на следующей неделе?</div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- TAB 2: YouTube & Video -->
-        <div id="youtube" class="tab-content">
-            <div class="channel-card">
-                <div class="channel-header">
-                    <div class="channel-title">
-                        <h3>Подкасты и каналы про инди-хакинг и микробизнес</h3>
-                        <span class="tag">YouTube & Видео</span>
-                    </div>
-                </div>
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">
-                    Интеграции на YouTube дороже, но дают огромный LTV и доверие. Для Legal Mini App лучше всего подходят 3 формата:
-                </p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-                    <div style="background: var(--bg-card); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
-                        <h4 style="color: #fff; margin-bottom: 8px;">1. Каналы о фрилансе и удаленке</h4>
-                        <p style="color: var(--text-muted); font-size: 13px;">Интеграция в ролики "Сколько я зарабатываю на фрилансе", "Как не быть обманутым клиентом". Интеграция 60 секунд со скринкастом работы бота в телефоне прямо на экране.</p>
-                        <div style="margin-top: 10px; font-size: 12px; color: var(--accent);">Ориентир CPM: 1 500 - 3 000 ₽</div>
-                    </div>
-                    <div style="background: var(--bg-card); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
-                        <h4 style="color: #fff; margin-bottom: 8px;">2. YouTube Shorts / Reels / TikTok</h4>
-                        <p style="color: var(--text-muted); font-size: 13px;">Серийный контент: «Клиент отказался платить 100 000 руб? Вот что должно было быть в договоре». В конце призыв: «Ссылка на бесплатный юридический мини-апп в шапке профиля».</p>
-                        <div style="margin-top: 10px; font-size: 12px; color: var(--accent-emerald);">Ориентир цены: бартер или 2-5 тыс. ₽ за ролик</div>
-                    </div>
-                    <div style="background: var(--bg-card); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
-                        <h4 style="color: #fff; margin-bottom: 8px;">3. Разборы кейсов предпринимателей</h4>
-                        <p style="color: var(--text-muted); font-size: 13px;">Интеграция в формат бизнес-интервью как спонсор выпуска: «Юридический партнер нашего выпуска — Legal Mini App в Telegram».</p>
-                        <div style="margin-top: 10px; font-size: 12px; color: var(--accent-purple);">Ориентир цены: от 40 000 ₽</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 3: Pitch Library -->
-        <div id="pitches" class="tab-content">
-            <div class="channel-card">
-                <h3 style="margin-bottom: 12px;">Универсальные фреймворки питчей для холодных каналов</h3>
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Используй эти 3 проверенных паттерна для быстрой коммуникации с админами любых тематических каналов.</p>
-
-                <div class="pitch-box" style="margin-bottom: 20px;">
-                    <div class="pitch-label">
-                        <span>Паттерн A: Нативный кейс с решением боли (Лучший отклик)</span>
-                        <button class="copy-btn" onclick="copyText('pitch-pattern-a')">Копировать</button>
-                    </div>
-                    <div id="pitch-pattern-a" class="pitch-text">Здравствуйте! На связи [Имя], фаундер Legal Mini App в Telegram.
-
-Вижу, что у вас в канале много практикующих спецов / предпринимателей. Мы сделали инструмент, который решает их вечную головную боль — закрывает вопросы с договорами, актами и рисками невыплат прямо внутри мессенджера за 60 секунд.
-
-Хотим купить нативный пост без ощущения рекламы: даём вашим подписчикам реальную пользу (чек-лист проверки договора + бесплатный доступ к мини-аппу). 
-
-Подскажите:
-1. Какая стоимость нативного поста на [Дата]?
-2. Есть ли возможность закрепить пост на сутки?
-3. Нужен ли вам наш готовый драфт на согласование?</div>
-                </div>
-
-                <div class="pitch-box">
-                    <div class="pitch-label">
-                        <span>Паттерн B: Короткий запрос прайса и слотов (Для агентств и бирж)</span>
-                        <button class="copy-btn" onclick="copyText('pitch-pattern-b')">Копировать</button>
-                    </div>
-                    <div id="pitch-pattern-b" class="pitch-text">Привет! Интересует размещение рекламы проекта Legal TMA (Telegram Mini App для быстрой подготовки юридических документов). 
-
-Подскажите актуальный прайс-лист, свободные слоты на ближайшие 7-10 дней и есть ли наценка за маркировку рекламы (ОРД)? Готовы оперативно согласовать текст и оплатить.</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 4: Calculator -->
-        <div id="calculator" class="tab-content">
-            <div class="calc-wrapper">
-                <h3 style="margin-bottom: 6px;">Интерактивный калькулятор медиаплана</h3>
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">Изменяй параметры, чтобы рассчитать стоимость привлечения пользователя (CPA / CAC) в Mini App.</p>
-
-                <div class="calc-grid">
-                    <div>
-                        <div class="input-group">
-                            <label>Бюджет на кампанию (₽)</label>
-                            <input type="number" id="calc-budget" value="30000" oninput="calculateMediaPlan()">
-                        </div>
-                        <div class="input-group">
-                            <label>Средний CPM площадок (₽ за 1000 просмотров)</label>
-                            <input type="number" id="calc-cpm" value="1200" oninput="calculateMediaPlan()">
-                        </div>
-                        <div class="input-group">
-                            <label>CTR перехода по ссылке в пост (%)</label>
-                            <input type="number" id="calc-ctr" value="2.5" step="0.1" oninput="calculateMediaPlan()">
-                        </div>
-                        <div class="input-group">
-                            <label>Конверсия клика в запуск Mini App (%)</label>
-                            <input type="number" id="calc-cr-bot" value="55" oninput="calculateMediaPlan()">
-                        </div>
-                    </div>
-
-                    <div class="calc-results">
-                        <div class="result-row">
-                            <span style="color: var(--text-muted);">Прогнозируемые просмотры:</span>
-                            <span class="result-val" id="res-views">25 000</span>
-                        </div>
-                        <div class="result-row">
-                            <span style="color: var(--text-muted);">Переходов по ссылке (Кликов):</span>
-                            <span class="result-val" id="res-clicks">625</span>
-                        </div>
-                        <div class="result-row">
-                            <span style="color: var(--text-muted);">CPC (Стоимость клика):</span>
-                            <span class="result-val" id="res-cpc">48.0 ₽</span>
-                        </div>
-                        <div class="result-row">
-                            <span style="color: var(--text-muted);">Запусков Mini App (Новых юзеров):</span>
-                            <span class="result-val" id="res-users">344</span>
-                        </div>
-                        <div class="result-row">
-                            <span style="color: var(--text-muted); font-weight: 700;">Стоимость активации (CAC):</span>
-                            <span class="result-val" style="color: #60a5fa;" id="res-cac">87.2 ₽</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 5: Guerrilla & ASO -->
-        <div id="guerrilla" class="tab-content">
-            <div class="channel-card">
-                <h3 style="margin-bottom: 12px;">Бесплатные каналы и партизанский трафик</h3>
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Как получать первые 100-300 пользователей в день с нулевым рекламным бюджетом:</p>
-
-                <div style="display: flex; flex-direction: column; gap: 14px;">
-                    <div style="background: var(--bg-card); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent);">
-                        <strong style="color: #fff;">1. VC.ru и Habr (Статьи-кейсы)</strong>
-                        <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">Заголовок: «Как я собрал Telegram Mini App для юристов и фрилансеров, когда устал переделывать чужие договоры». Статьи с открытым кодом и честным опытом собирают 5-15 тыс. просмотров и до 400 переходов в бота без копейки затрат.</p>
-                    </div>
-
-                    <div style="background: var(--bg-card); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent-emerald);">
-                        <strong style="color: #fff;">2. Product Radar & Каталоги Mini Apps</strong>
-                        <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">Публикация на платформе Product Radar (productradar.ru). Дает целевой поток фаундеров, продактов и IT-специалистов, плюс регистрация в агрегаторах Telegram Web Apps.</p>
-                    </div>
-
-                    <div style="background: var(--bg-card); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent-purple);">
-                        <strong style="color: #fff;">3. Тематические чаты фрилансеров (Комментинг)</strong>
-                        <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">Мониторинг чатов вроде «Фриланс Таверна», чатов бирж Kwork/Habr Freelance. Когда участник спрашивает «Ребята, скиньте рыбу договора», давать аккуратный ответ с пользой и ссылкой на бота.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+    <!-- Сводка метрик -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card rounded-xl p-5">
+        <div class="text-gray-400 text-xs font-medium uppercase tracking-wider">Отобранных каналов</div>
+        <div class="text-3xl font-bold mt-2 text-white">8 <span class="text-xs text-emerald-400 font-normal">TG + YouTube</span></div>
+        <div class="text-xs text-gray-500 mt-1">Охват ЦА: ~300k+</div>
+      </div>
+      <div class="glass-card rounded-xl p-5">
+        <div class="text-gray-400 text-xs font-medium uppercase tracking-wider">Целевой сегмент</div>
+        <div class="text-2xl font-bold mt-2 text-indigo-400">Фриланс / B2B</div>
+        <div class="text-xs text-gray-500 mt-1">Дизайнеры, кодеры, маркетологи</div>
+      </div>
+      <div class="glass-card rounded-xl p-5">
+        <div class="text-gray-400 text-xs font-medium uppercase tracking-wider">Прогноз CAC (вход)</div>
+        <div class="text-3xl font-bold mt-2 text-emerald-400">75–95 ₽</div>
+        <div class="text-xs text-gray-500 mt-1">за запуск Telegram Mini App</div>
+      </div>
+      <div class="glass-card rounded-xl p-5">
+        <div class="text-gray-400 text-xs font-medium uppercase tracking-wider">Средний CPM в нише</div>
+        <div class="text-3xl font-bold mt-2 text-purple-400">900–1400 ₽</div>
+        <div class="text-xs text-gray-500 mt-1">Качественные авторские каналы</div>
+      </div>
     </div>
 
-    <script>
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            
-            document.getElementById(tabId).classList.add('active');
-            event.target.classList.add('active');
-        }
+    <!-- Раздел: Telegram Каналы -->
+    <section id="channels" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold flex items-center gap-2">
+          <i class="fa-brands fa-telegram text-blue-400"></i> Проверенные Telegram-площадки
+        </h2>
+        <span class="text-xs text-gray-400">Все контакты верифицированы</span>
+      </div>
 
-        function copyText(elementId) {
-            const text = document.getElementById(elementId).innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                alert('Питч скопирован в буфер обмена! Можно отправлять админу.');
-            });
-        }
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Карточка 1: Норм работа -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-emerald-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300">Топ приоритет</span>
+                <h3 class="text-lg font-bold mt-1 text-white">Норм работа</h3>
+                <a href="https://t.me/normrabota" target="_blank" class="text-xs text-blue-400 hover:underline">@normrabota</a>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-gray-400">ER охвата</span>
+                <div class="text-sm font-bold text-emerald-400">22.6% 🔥</div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-300 mb-4">Крупнейший живой канал по удаленке и фрилансу. Идеальная ЦА для генератора договоров ГПХ и самозанятых.</p>
+            <div class="grid grid-cols-2 gap-2 text-xs bg-gray-900/50 p-3 rounded-lg mb-4 border border-gray-800">
+              <div><span class="text-gray-400">Подписчики:</span> <span class="font-semibold text-gray-200">78.0K</span></div>
+              <div><span class="text-gray-400">Ср. просмотры:</span> <span class="font-semibold text-gray-200">17.6K</span></div>
+              <div><span class="text-gray-400">Контакт:</span> <span class="font-semibold text-indigo-400">@an_st</span></div>
+              <div><span class="text-gray-400">Ориентир цены:</span> <span class="font-semibold text-emerald-400">18k–25k ₽</span></div>
+            </div>
+          </div>
+          <button onclick="copyPitch(1)" class="w-full py-2 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/30 rounded-xl text-xs font-medium transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Скопировать питч для @an_st
+          </button>
+        </div>
 
-        function calculateMediaPlan() {
-            const budget = parseFloat(document.getElementById('calc-budget').value) || 0;
-            const cpm = parseFloat(document.getElementById('calc-cpm').value) || 1;
-            const ctr = (parseFloat(document.getElementById('calc-ctr').value) || 0) / 100;
-            const crBot = (parseFloat(document.getElementById('calc-cr-bot').value) || 0) / 100;
+        <!-- Карточка 2: Удалёнщики -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-blue-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-blue-500/20 text-blue-300">Массовый охват</span>
+                <h3 class="text-lg font-bold mt-1 text-white">Удалёнщики</h3>
+                <a href="https://t.me/zapwork" target="_blank" class="text-xs text-blue-400 hover:underline">@zapwork</a>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-gray-400">ER охвата</span>
+                <div class="text-sm font-bold text-blue-400">3.2%</div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-300 mb-4">Аудитория новичков и миддлов на удаленке. Большой интерес к шаблонам документов и защите от невыплат.</p>
+            <div class="grid grid-cols-2 gap-2 text-xs bg-gray-900/50 p-3 rounded-lg mb-4 border border-gray-800">
+              <div><span class="text-gray-400">Подписчики:</span> <span class="font-semibold text-gray-200">126K</span></div>
+              <div><span class="text-gray-400">Ср. просмотры:</span> <span class="font-semibold text-gray-200">4.1K</span></div>
+              <div><span class="text-gray-400">Контакт:</span> <span class="font-semibold text-indigo-400">@JaMasha</span></div>
+              <div><span class="text-gray-400">Ориентир цены:</span> <span class="font-semibold text-emerald-400">4k–7k ₽</span></div>
+            </div>
+          </div>
+          <button onclick="copyPitch(2)" class="w-full py-2 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/30 rounded-xl text-xs font-medium transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Скопировать питч для @JaMasha
+          </button>
+        </div>
 
-            const views = Math.round((budget / cpm) * 1000);
-            const clicks = Math.round(views * ctr);
-            const cpc = clicks > 0 ? (budget / clicks).toFixed(1) : 0;
-            const users = Math.round(clicks * crBot);
-            const cac = users > 0 ? (budget / users).toFixed(1) : 0;
+        <!-- Карточка 3: DNative -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-purple-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-purple-500/20 text-purple-300">Digital / SMM</span>
+                <h3 class="text-lg font-bold mt-1 text-white">DNative — Ткачук</h3>
+                <a href="https://t.me/dnative" target="_blank" class="text-xs text-blue-400 hover:underline">@dnative</a>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-gray-400">ER охвата</span>
+                <div class="text-sm font-bold text-purple-400">10.6%</div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-300 mb-4">Маркетологи, таргетологи, агентства. Острая боль — передача прав на креативы, NDA и фиксация KPI в договорах.</p>
+            <div class="grid grid-cols-2 gap-2 text-xs bg-gray-900/50 p-3 rounded-lg mb-4 border border-gray-800">
+              <div><span class="text-gray-400">Подписчики:</span> <span class="font-semibold text-gray-200">73.5K</span></div>
+              <div><span class="text-gray-400">Ср. просмотры:</span> <span class="font-semibold text-gray-200">7.8K</span></div>
+              <div><span class="text-gray-400">Контакт:</span> <span class="font-semibold text-indigo-400">@denominant</span></div>
+              <div><span class="text-gray-400">Ориентир цены:</span> <span class="font-semibold text-emerald-400">10k–16k ₽</span></div>
+            </div>
+          </div>
+          <button onclick="copyPitch(3)" class="w-full py-2 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/30 rounded-xl text-xs font-medium transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Скопировать питч для @denominant
+          </button>
+        </div>
 
-            document.getElementById('res-views').innerText = views.toLocaleString('ru-RU');
-            document.getElementById('res-clicks').innerText = clicks.toLocaleString('ru-RU');
-            document.getElementById('res-cpc').innerText = cpc + ' ₽';
-            document.getElementById('res-users').innerText = users.toLocaleString('ru-RU');
-            document.getElementById('res-cac').innerText = cac + ' ₽';
-        }
+        <!-- Карточка 4: Оди (Awdee) -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-pink-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-pink-500/20 text-pink-300">Дизайн / UI</span>
+                <h3 class="text-lg font-bold mt-1 text-white">Оди (Awdee)</h3>
+                <a href="https://t.me/awdee" target="_blank" class="text-xs text-blue-400 hover:underline">@awdee</a>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-gray-400">ER охвата</span>
+                <div class="text-sm font-bold text-pink-400">3.0%</div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-300 mb-4">Графические и веб-дизайнеры. Постоянно горят на бесконечных правках и нежелании клиентов подписывать акты.</p>
+            <div class="grid grid-cols-2 gap-2 text-xs bg-gray-900/50 p-3 rounded-lg mb-4 border border-gray-800">
+              <div><span class="text-gray-400">Подписчики:</span> <span class="font-semibold text-gray-200">33.0K</span></div>
+              <div><span class="text-gray-400">Ср. просмотры:</span> <span class="font-semibold text-gray-200">1.0K</span></div>
+              <div><span class="text-gray-400">Контакт:</span> <span class="font-semibold text-indigo-400">@kgreenmedia</span></div>
+              <div><span class="text-gray-400">Ориентир цены:</span> <span class="font-semibold text-emerald-400">1.5k–3k ₽</span></div>
+            </div>
+          </div>
+          <button onclick="copyPitch(4)" class="w-full py-2 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/30 rounded-xl text-xs font-medium transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Скопировать питч для @kgreenmedia
+          </button>
+        </div>
 
-        calculateMediaPlan();
-    </script>
+        <!-- Карточка 5: Типичный программист / Дзен Пайтона -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-amber-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-amber-500/20 text-amber-300">IT / Разработка</span>
+                <h3 class="text-lg font-bold mt-1 text-white">Zen of Python / Tproger</h3>
+                <a href="https://t.me/zen_of_python" target="_blank" class="text-xs text-blue-400 hover:underline">@zen_of_python</a>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-gray-400">ER охвата</span>
+                <div class="text-sm font-bold text-amber-400">5.3%</div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-300 mb-4">Инди-хакеры, разработчики на фрилансе. Заход через: защита прав на код, передача репозиториев после 100% оплаты.</p>
+            <div class="grid grid-cols-2 gap-2 text-xs bg-gray-900/50 p-3 rounded-lg mb-4 border border-gray-800">
+              <div><span class="text-gray-400">Подписчики:</span> <span class="font-semibold text-gray-200">18.5K</span></div>
+              <div><span class="text-gray-400">Ср. просмотры:</span> <span class="font-semibold text-gray-200">1.0K</span></div>
+              <div><span class="text-gray-400">Контакт:</span> <span class="font-semibold text-indigo-400">@tproger_sales_bot</span></div>
+              <div><span class="text-gray-400">Ориентир цены:</span> <span class="font-semibold text-emerald-400">1.5k–2.5k ₽</span></div>
+            </div>
+          </div>
+          <button onclick="copyPitch(5)" class="w-full py-2 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/30 rounded-xl text-xs font-medium transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Скопировать питч для Tproger
+          </button>
+        </div>
+
+        <!-- Карточка 6: Finder.work -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-cyan-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-cyan-500/20 text-cyan-300">Вакансии / Биржа</span>
+                <h3 class="text-lg font-bold mt-1 text-white">Finder.work</h3>
+                <a href="https://t.me/theyseeku" target="_blank" class="text-xs text-blue-400 hover:underline">@theyseeku</a>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-gray-400">ER охвата</span>
+                <div class="text-sm font-bold text-cyan-400">Fresh</div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-300 mb-4">Огромная база удаленщиков в поиске проектов. Заход: полезный инструмент для оформления первой безопасной сделки.</p>
+            <div class="grid grid-cols-2 gap-2 text-xs bg-gray-900/50 p-3 rounded-lg mb-4 border border-gray-800">
+              <div><span class="text-gray-400">Подписчики:</span> <span class="font-semibold text-gray-200">272K</span></div>
+              <div><span class="text-gray-400">Ср. просмотры:</span> <span class="font-semibold text-gray-200">1.0K+</span></div>
+              <div><span class="text-gray-400">Контакт:</span> <span class="font-semibold text-indigo-400">@theyseekuADS_bot</span></div>
+              <div><span class="text-gray-400">Ориентир цены:</span> <span class="font-semibold text-emerald-400">1.5k–3k ₽</span></div>
+            </div>
+          </div>
+          <button onclick="copyPitch(6)" class="w-full py-2 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/30 rounded-xl text-xs font-medium transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Скопировать питч для Finder
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Раздел: YouTube и Видео-трафик -->
+    <section class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
+      <h2 class="text-2xl font-bold flex items-center gap-2">
+        <i class="fa-brands fa-youtube text-red-500"></i> YouTube Спецификация: Форматы и Интеграции
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-gray-900/40 p-5 rounded-xl border border-gray-800 space-y-3">
+          <div class="flex items-center gap-2 text-red-400 font-semibold text-sm">
+            <i class="fa-solid fa-play"></i> Формат 1: Скринкаст-интеграция в лонгриды (60 сек)
+          </div>
+          <p class="text-xs text-gray-300">
+            Интеграция в ролики по темам: «Как новичку выйти на фриланс в 2026», «Ошибки в работе с заказчиками», «Как не остаться без денег».
+          </p>
+          <div class="text-xs bg-black/40 p-3 rounded-lg text-gray-400 space-y-1">
+            <div><strong class="text-gray-200">Хук (0–15 сек):</strong> «Сделал сайт, а заказчик кормит завтраками и не подписывает акты?»</div>
+            <div><strong class="text-gray-200">Демонстрация (15–45 сек):</strong> Показ экрана телефона: открытие Telegram Mini App, выбор шаблона, авто-заполнение реквизитов за 1 минуту.</div>
+            <div><strong class="text-gray-200">CTA (45–60 сек):</strong> «Ссылка на Mini App в закрепе под видео. Бесплатный конструктор без юристов».</div>
+          </div>
+        </div>
+
+        <div class="bg-gray-900/40 p-5 rounded-xl border border-gray-800 space-y-3">
+          <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm">
+            <i class="fa-solid fa-bolt"></i> Формат 2: YouTube Shorts / Reels (Виральный посев)
+          </div>
+          <p class="text-xs text-gray-300">
+            Оплата микроблогерам за просмотры (CPV модель: 0.10–0.25 ₽ за просмотр) либо серия авторских шортсов от фаундера.
+          </p>
+          <div class="text-xs bg-black/40 p-3 rounded-lg text-gray-400 space-y-1">
+            <div><strong class="text-gray-200">Тема 1:</strong> 3 фатальные ошибки в договоре с самозанятым, из-за которых налоговая доначислит 13% НДФЛ.</div>
+            <div><strong class="text-gray-200">Тема 2:</strong> Как заставить клиента подписать акт приёмки в Telegram юридически значимо.</div>
+            <div><strong class="text-gray-200">Конвертер:</strong> Ссылка в шапке профиля или бот с автоответом на ключевое слово.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел: Интерактивный Калькулятор Медиаплана -->
+    <section id="calculator" class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold flex items-center gap-2">
+            <i class="fa-solid fa-calculator text-indigo-400"></i> Интерактивный калькулятор окупаемости трафика
+          </h2>
+          <p class="text-xs text-gray-400 mt-1">Оцени бюджет кампании, прогнозируемое число кликов и стоимость привлечения пользователя в Mini App.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <!-- Ползунки параметров -->
+        <div class="space-y-5 lg:col-span-2">
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span class="text-gray-300">Бюджет кампании (₽):</span>
+              <span id="budgetVal" class="text-indigo-400 font-bold">50,000 ₽</span>
+            </div>
+            <input type="range" id="budgetRange" min="10000" max="250000" step="5000" value="50000" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-500" oninput="calculateMediaPlan()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span class="text-gray-300">Средний CPM (₽ за 1000 просмотров):</span>
+              <span id="cpmVal" class="text-purple-400 font-bold">1,200 ₽</span>
+            </div>
+            <input type="range" id="cpmRange" min="500" max="3000" step="100" value="1200" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-purple-500" oninput="calculateMediaPlan()">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-gray-300">CTR в клик (%):</span>
+                <span id="ctrVal" class="text-blue-400 font-bold">2.5%</span>
+              </div>
+              <input type="range" id="ctrRange" min="0.5" max="6.0" step="0.1" value="2.5" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="calculateMediaPlan()">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-gray-300">Конверсия в запуск Mini App (%):</span>
+                <span id="crVal" class="text-emerald-400 font-bold">60%</span>
+              </div>
+              <input type="range" id="crRange" min="20" max="90" step="5" value="60" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-emerald-500" oninput="calculateMediaPlan()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Результаты расчета -->
+        <div class="bg-gray-900/60 p-6 rounded-2xl border border-indigo-500/20 space-y-4">
+          <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Прогнозные показатели</div>
+          
+          <div class="space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-gray-800">
+              <span class="text-xs text-gray-400">Суммарный охват:</span>
+              <span id="calcViews" class="text-sm font-bold text-gray-200">41,667</span>
+            </div>
+            <div class="flex justify-between items-center pb-2 border-b border-gray-800">
+              <span class="text-xs text-gray-400">Переходов по ссылке:</span>
+              <span id="calcClicks" class="text-sm font-bold text-blue-400">1,042</span>
+            </div>
+            <div class="flex justify-between items-center pb-2 border-b border-gray-800">
+              <span class="text-xs text-gray-400">Стоимость клика (CPC):</span>
+              <span id="calcCpc" class="text-sm font-bold text-purple-400">48.0 ₽</span>
+            </div>
+            <div class="flex justify-between items-center pb-2 border-b border-gray-800">
+              <span class="text-xs text-gray-400">Запусков Mini App (Leads):</span>
+              <span id="calcUsers" class="text-base font-bold text-emerald-400">625</span>
+            </div>
+            <div class="flex justify-between items-center pt-1">
+              <span class="text-xs font-semibold text-gray-300">Стоимость пользователя (CAC):</span>
+              <span id="calcCac" class="text-lg font-black text-indigo-400">80.0 ₽</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="text-center text-xs text-gray-500 py-6">
+      Jarvis Marketing Suite • Сформировано персональным ассистентом для фаундера Legal Mini App • 2026
+    </footer>
+
+  </div>
+
+  <!-- Модальное уведомление о копировании -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-opacity duration-300 opacity-0 pointer-events-none">
+    <i class="fa-solid fa-circle-check text-lg"></i>
+    <span id="toastMsg" class="text-xs font-semibold">Питч скопирован в буфер обмена!</span>
+  </div>
+
+  <script>
+    const pitches = {
+      1: "Привет! У вас очень активное комьюнити фрилансеров и спецов на удаленке (@normrabota), где регулярная боль — когда клиент тянет с оплатой или отказывается подписывать акты.\n\nМы сделали Legal Mini App прямо в Telegram: конструктор договора за 60 секунд под самозанятых, генерация актов и проверка условий на риски без юристов.\n\nХотим зайти к вам с нативным полезным постом: «3 строчки в договоре, которые спасут гонорар фрилансера» + доступ к бесплатному Mini App. Подскажите, пожалуйста, актуальный прайс на нативный пост и ближайшие даты?",
+      2: "Мария, добрый день! Пишу по поводу рекламы в канале «Удалёнщики» (@zapwork).\n\nЗапустили полезный Legal Mini App внутри TG для новичков и профи на фрилансе: генератор договоров и актов за 1 минуту, чтобы безопасно брать заказы и не бояться невыплат.\n\nПодскажите, сколько сейчас стоит пост/репост и какие форматы размещения доступны на ближайшие дни?",
+      3: "Алексей, добрый день! Слежу за блогом @dnative, очень откликается системный подход к агентскому бизнесу и маркетингу.\n\nМы запустили Legal Mini App в Telegram: решение для диджитал-спецов и агентств — быстрые договоры на таргет/SMM, защита интеллектуальных прав на креативы, NDA и авто-акты.\n\nХотели бы обсудить нативную интеграцию или кейс в канале. Подскажите, пожалуйста, условия и свободные слоты?",
+      4: "Приветствую! Пишу по поводу размещения в «Оди» (@awdee).\n\nЗнаем вечную проблему дизайнеров: клиент требует 50 кругов правок или забирает макеты без финальной оплаты. Мы упаковали конструктор юридических договоров на дизайн прямо в Telegram Mini App (с фиксацией лимита правок и прав на макеты).\n\nХотели бы дать вашей аудитории готовый инструмент. Подскажите стоимость нативной публикации?",
+      5: "Привет! Команда Tproger (@zen_of_python / IT каналы).\n\nУ нас вышел Legal Mini App внутри Telegram для разработчиков и инди-хакеров: генератор договоров на разработку ПО, фиксация этапов в Git/тасках и защита интеллектуальной собственности до оплаты.\n\nХотим обсудить нативное размещение. Сориентируйте по свободным датам и стоимости поста?",
+      6: "Добрый день! Хотим разместить интеграцию в Finder.work (@theyseeku).\n\nПоскольку у вас тысячи кандидатов ищут проекты, хотим дать им инструмент первой юридической помощи: Legal Mini App для быстрого формирования безопасного договора с заказчиком.\n\nПодскажите стоимость и условия размещения?"
+    };
+
+    function copyPitch(id) {
+      const text = pitches[id];
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Драфт питча скопирован в буфер обмена!");
+      }).catch(() => {
+        showToast("Не удалось скопировать (доступ заблокирован браузером)");
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    function calculateMediaPlan() {
+      const budget = parseFloat(document.getElementById('budgetRange').value);
+      const cpm = parseFloat(document.getElementById('cpmRange').value);
+      const ctr = parseFloat(document.getElementById('ctrRange').value) / 100;
+      const cr = parseFloat(document.getElementById('crRange').value) / 100;
+
+      document.getElementById('budgetVal').innerText = budget.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('cpmVal').innerText = cpm.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('ctrVal').innerText = (ctr * 100).toFixed(1) + '%';
+      document.getElementById('crVal').innerText = (cr * 100).toFixed(0) + '%';
+
+      const views = (budget / cpm) * 1000;
+      const clicks = views * ctr;
+      const cpc = clicks > 0 ? (budget / clicks) : 0;
+      const users = clicks * cr;
+      const cac = users > 0 ? (budget / users) : 0;
+
+      document.getElementById('calcViews').innerText = Math.round(views).toLocaleString('ru-RU');
+      document.getElementById('calcClicks').innerText = Math.round(clicks).toLocaleString('ru-RU');
+      document.getElementById('calcCpc').innerText = cpc.toFixed(1) + ' ₽';
+      document.getElementById('calcUsers').innerText = Math.round(users).toLocaleString('ru-RU');
+      document.getElementById('calcCac').innerText = cac.toFixed(1) + ' ₽';
+    }
+
+    // Инициализация при загрузке
+    calculateMediaPlan();
+  </script>
 </body>
 </html>
