@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal MiniApp — Интерактивный каталог сценариев и Legal Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(18, 24, 38, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --purple: #a855f7;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px 80px;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 40%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: #04101d;
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Grid */
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .cat-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .cat-b2b { color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.3); background: rgba(168, 85, 247, 0.08); }
+    .cat-b2c { color: var(--green); border: 1px solid rgba(34, 197, 94, 0.3); background: rgba(34, 197, 94, 0.08); }
+    .cat-risk { color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.08); }
+
+    .scenario-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .block-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pain-box {
+      background: rgba(239, 68, 68, 0.07);
+      border-left: 3px solid var(--red);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      color: #fca5a5;
+    }
+
+    .output-box {
+      background: rgba(56, 189, 248, 0.06);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .output-box strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .law-cite {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--accent);
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    .questions-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: auto;
+    }
+
+    .questions-list {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .questions-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 6px;
+    }
+
+    .questions-list li:last-child { margin-bottom: 0; }
+
+    .questions-list li::before {
+      content: "➔";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    .copy-prompt-btn {
+      margin-top: 14px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      color: var(--text);
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .copy-prompt-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copied-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #04101d;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .copied-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Architecture section */
+    .arch-section {
+      margin-top: 60px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 32px;
+    }
+
+    .arch-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .flow-step {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .flow-num {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      color: #04101d;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .flow-h {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .flow-p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 1.8rem; }
+      .scenarios-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="badge">Legal MiniApp Product Blueprint</div>
+      <h1>Каталог сценариев и логики диалогов</h1>
+      <p class="subtitle">Типовые кейсы бизнеса и граждан в РФ: оцифрованная воронка «Боль → Уточняющие вопросы бота → Готовый юридический документ и правовая опора».</p>
+    </header>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Все сценарии (8)</button>
+      <button class="filter-btn" data-filter="b2b">Бизнес / B2B</button>
+      <button class="filter-btn" data-filter="b2c">Физлица / B2C</button>
+      <button class="filter-btn" data-filter="risk">Споры и претензии</button>
+      <button class="filter-btn" data-filter="compliance">Комплаенс</button>
+    </div>
+
+    <div class="scenarios-grid" id="grid">
+
+      <!-- 1. Проверка договора B2B -->
+      <div class="card" data-cat="b2b risk">
+        <div class="card-top">
+          <span class="cat-tag cat-b2b">B2B / Контрагенты</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">PDF / DOCX</span>
+        </div>
+        <div class="scenario-title">📄 Экспресс-аудит договора подряда / услуг</div>
+        <div class="block-label">Боль пользователя</div>
+        <div class="pain-box">
+          «Контрагент прислал договор на 15 страниц мелким шрифтом. Боюсь подписать штрафы в 50%, кабальные условия и бесконечные бесплатные правки».
+        </div>
+        <div class="block-label">Что выдаёт бот</div>
+        <div class="output-box">
+          <strong>Таблица рисков (High / Medium / Low) + Готовый протокол разногласий</strong>
+          Подсвечивает скрытые штрафы, отсутствие лимита ответственности и передачу прав до оплаты.
+          <div class="law-cite">⚖️ ст. 421, 702, 708 ГК РФ</div>
+        </div>
+        <div class="block-label">3 уточняющих вопроса до ответа</div>
+        <div class="questions-box">
+          <ul class="questions-list">
+            <li>Вы на стороне Исполнителя/Подрядчика или Заказчика?</li>
+            <li>Какой статус сторон (ООО / ИП / Самозанятый физлицо)?</li>
+            <li>Каков порядок оплаты (100% постоплата, аванс, поэтапно)?</li>
+          </ul>
+        </div>
+        <button class="copy-prompt-btn" onclick="copyPrompt('Договор услуг/подряда: проверь на кабальные неустойки, условия сдачи-приемки (автоприемка) и ответственность исполнителя.')">📋 Скопировать шаблон промпта</button>
+      </div>
+
+      <!-- 2. Досудебная претензия за неоплату -->
+      <div class="card" data-cat="b2b risk">
+        <div class="card-top">
+          <span class="cat-tag cat-risk">Споры / Взыскание</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Арбитраж</span>
+        </div>
+        <div class="scenario-title">💰 Досудебная претензия: не платят за работу</div>
+        <div class="pain-box">
+          «Работу сдали, акты отправили, заказчик кормит „завтраками“ уже месяц и не платит 250 000 ₽. Телефон не берет».
+        </div>
+        <div class="block-label">Что выдаёт бот</div>
+        <div class="output-box">
+          <strong>Досудебная претензия по ст. 4 АПК РФ с расчетом неустойки / ст. 395 ГК РФ</strong>
+          Готовый документ в PDF с трек-инструкцией (как отправить почтой РФ с описью) для суда.
+          <div class="law-cite">⚖️ ст. 309, 310, 395, 711 ГК РФ, ст. 4 АПК РФ</div>
+        </div>
+        <div class="block-label">3 уточняющих вопроса до ответа</div>
+        <div class="questions-box">
+          <ul class="questions-list">
+            <li>Подписаны ли акты сдачи-приемки обеими сторонами?</li>
+            <li>Как направлялись результаты (почта, Telegram, трекер)? Есть оговорка об эл. переписке в договоре?</li>
+            <li>Какая точная сумма долга и дата платежа по условиям сделки?</li>
+          </ul>
+        </div>
+        <button class="copy-prompt-btn" onclick="copyPrompt('Претензия за неоплату: сумма 250 000 руб, просрочка 30 дней, акты переданы. Рассчитай проценты по ст. 395 ГК РФ.')">📋 Скопировать шаблон промпта</button>
+      </div>
+
+      <!-- 3. Трудовой спор B2C -->
+      <div class="card" data-cat="b2c risk">
+        <div class="card-top">
+          <span class="cat-tag cat-b2c">Физлица / Труд</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">ТК РФ</span>
+        </div>
+        <div class="scenario-title">👔 Принуждение к увольнению «по собственному»</div>
+        <div class="pain-box">
+          «Начальник требует написать заявление по собственному желанию без выплат, грозит уволить по статье за прогул или лишить всей серой премии».
+        </div>
+        <div class="block-label">Что выдаёт бот</div>
+        <div class="output-box">
+          <strong>Пошаговый скрипт защиты + Проект соглашения сторон с выплатой 2–3 окладов + Жалоба в ГИТ</strong>
+          Алгоритм фиксации рабочего времени и запрет на подписание пустых бланков.
+          <div class="law-cite">⚖️ ст. 78, 80, 81, 142 ТК РФ</div>
+        </div>
+        <div class="block-label">3 уточняющих вопроса до ответа</div>
+        <div class="questions-box">
+          <ul class="questions-list">
+            <li>Оформлены официально по трудовому договору или по ГПХ?</li>
+            <li>Какова структура зарплаты (белый оклад vs премиальная часть)?</li>
+            <li>Был ли уже подписан приказ или запрос объяснительной записки?</li>
+          </ul>
+        </div>
+        <button class="copy-prompt-btn" onclick="copyPrompt('Увольнение: работодатель принуждает писать по собственному. Как зафиксировать трудовую деятельность и согласовать увольнение по соглашению сторон с 3 окладами?')">📋 Скопировать шаблон промпта</button>
+      </div>
+
+      <!-- 4. Аренда коммерческой / жилой недвижимости -->
+      <div class="card" data-cat="b2b b2c">
+        <div class="card-top">
+          <span class="cat-tag cat-b2b">Недвижимость</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Аренда</span>
+        </div>
+        <div class="scenario-title">🏢 Арендодатель не возвращает обеспечительный платеж</div>
+        <div class="pain-box">
+          «Съехали из офиса / квартиры вовремя, помещение сдали в идеале, но собственник под надуманными предлогами не отдает депозит (120 000 ₽)».
+        </div>
+        <div class="block-label">Что выдаёт бот</div>
+        <div class="output-box">
+          <strong>Претензия о возврате неосновательного обогащения и процентов по ст. 395 ГК РФ</strong>
+          Разбор понятия «нормальный износ» и признание односторонних удержаний недействительными.
+          <div class="law-cite">⚖️ ст. 381.1, 622, 1102 ГК РФ</div>
+        </div>
+        <div class="block-label">3 уточняющих вопроса до ответа</div>
+        <div class="questions-box">
+          <ul class="questions-list">
+            <li>Подписан ли двусторонний акт возврата помещения без замечаний?</li>
+            <li>За сколько дней вы уведомили о съезде по договору?</li>
+            <li>Сохранились ли фото/видео фиксации состояния объекта на момент выезда?</li>
+          </ul>
+        </div>
+        <button class="copy-prompt-btn" onclick="copyPrompt('Аренда: арендодатель удерживает обеспечительный платеж после подписания передаточного акта. Составь претензию.')">📋 Скопировать шаблон промпта</button>
+      </div>
+
+      <!-- 5. Закон о защите прав потребителей B2C -->
+      <div class="card" data-cat="b2c risk">
+        <div class="card-top">
+          <span class="cat-tag cat-b2c">Потребители</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">ЗоЗПП</span>
+        </div>
+        <div class="scenario-title">📱 Бракованный товар или невозврат денег онлайн-школой</div>
+        <div class="pain-box">
+          «Купил курс или технику, на следующий день понял, что качество отвратительное / брак. Поддержка пишет: „По нашей оферте возврат 0%“».
+        </div>
+        <div class="block-label">Что выдаёт бот</div>
+        <div class="output-box">
+          <strong>Претензия со ссылкой на ничтожность кабальных пунктов оферты + штраф 50% и неустойка 1%/3%</strong>
+          Обоснование запрета на ограничение прав потребителя договором.
+          <div class="law-cite">⚖️ ст. 16, 22, 32 Закона РФ № 2300-1 (ЗоЗПП), ст. 782 ГК РФ</div>
+        </div>
+        <div class="block-label">3 уточняющих вопроса до ответа</div>
+        <div class="questions-box">
+          <ul class="questions-list">
+            <li>Сколько дней прошло с момента оплаты и подачи первого обращения?</li>
+            <li>Какой объем услуг был фактически оказан (открыты уроки, выдан доступ)?</li>
+            <li>Покупка совершалась как физлицо для личных нужд или на ИП?</li>
+          </ul>
+        </div>
+        <button class="copy-prompt-btn" onclick="copyPrompt('ЗоЗПП: онлайн-школа отказывает в возврате средств за не начавшийся курс по оферте. Сформируй досудебную претензию с предупреждением о штрафе 50%.')">📋 Скопировать шаблон промпта</button>
+      </div>
+
+      <!-- 6. Комплаенс 152-ФЗ и сайт -->
+      <div class="card" data-cat="compliance b2b">
+        <div class="card-top">
+          <span class="cat-tag cat-risk">Комплаенс / Штрафы</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">152-ФЗ</span>
+        </div>
+        <div class="scenario-title">🔒 Персональные данные на сайте / в боте (152-ФЗ)</div>
+        <div class="pain-box">
+          «У меня лендинг и телеграм-бот собирают лиды (телефон, email). Боюсь проверок Роскомнадзора и штрафов до 1,5 млн рублей за отсутствие документов».
+        </div>
+        <div class="block-label">Что выдаёт бот</div>
+        <div class="output-box">
+          <strong>Пакет: Политика конфиденциальности + Согласие на обработку ПДн + Текст согласия под галочку</strong>
+          Разделение согласия на обработку и согласия на рекламную рассылку по закону «О рекламе».
+          <div class="law-cite">⚖️ 152-ФЗ, ст. 13.11 КоАП РФ, 38-ФЗ</div>
+        </div>
+        <div class="block-label">3 уточняющих вопроса до ответа</div>
+        <div class="questions-box">
+          <ul class="questions-list">
+            <li>Какие именно данные собираются (ФИО, телефон, геопозиция, cookie, метрики)?</li>
+            <li>Используются ли иностранные аналитические сервисы (Google Analytics и т.д.)?</li>
+            <li>Передаются ли данные третьим лицам (курьеры, эквайринг, CRM)?</li>
+          </ul>
+        </div>
+        <button class="copy-prompt-btn" onclick="copyPrompt('152-ФЗ: собери Политику обработки ПДн и текст чекбокса под форму лидогенерации для сайта/бота.')">📋 Скопировать шаблон промпта</button>
+      </div>
+
+      <!-- 7. Оформление Самозанятых без риска переквалификации -->
+      <div class="card" data-cat="b2b compliance">
+        <div class="card-top">
+          <span class="cat-tag cat-b2b">Налоги / ФНС</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">НПД</span>
+        </div>
+        <div class="scenario-title">💼 Договор с самозанятым: защита от переквалификации в ТД</div>
+        <div class="pain-box">
+          «Нанимаем 5 фрилансеров/самозанятых на регулярные задачи. ФНС мониторит подмену трудовых отношений (доначисление НДФЛ 13% + страховые 30% + штрафы)».
+        </div>
+        <div class="block-label">Что выдаёт бот</div>
+        <div class="output-box">
+          <strong>Безопасный Договор оказания услуг с самозанятым + Шаблон технического задания и Акта</strong>
+          Исключены термины «график работы», «должность», «рабочее место», добавлена обязанность выдачи чека.
+          <div class="law-cite">⚖️ 422-ФЗ, ст. 19.1 ТК РФ, Письма ФНС о признаках подмены</div>
+        </div>
+        <div class="block-label">3 уточняющих вопроса до ответа</div>
+        <div class="questions-box">
+          <ul class="questions-list">
+            <li>Работал ли исполнитель в вашей компании по трудовому договору за последние 2 года?</li>
+            <li>Оплата привязана к конкретному результату/задаче или к фиксированным дням месяца?</li>
+            <li>Предоставляете ли вы ему оборудование и рабочее место?</li>
+          </ul>
+        </div>
+        <button class="copy-prompt-btn" onclick="copyPrompt('Самозанятые: составь безопасный договор ГПХ с плательщиком НПД без признаков трудовых отношений.')">📋 Скопировать шаблон промпта</button>
+      </div>
+
+      <!-- 8. Маркировка интернет-рекламы -->
+      <div class="card" data-cat="compliance b2b">
+        <div class="card-top">
+          <span class="cat-tag cat-risk">Реклама / ЕРИР</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">ст. 18.1 38-ФЗ</span>
+        </div>
+        <div class="scenario-title">📢 Маркировка рекламы в Telegram (токены ERID и ОРД)</div>
+        <div class="pain-box">
+          «Купил рекламу в телеграм-канале или делаю взаимопиар. Не понимаю, нужен ли erid-токен, как оформить договор и кто должен отчитываться в ЕРИР».
+        </div>
+        <div class="block-label">Что выдаёт бот</div>
+        <div class="output-box">
+          <strong>Рекламный договор / Допсоглашение с возложением обязанности по маркировке + Чек-лист токена</strong>
+          Четкое распределение штрафной ответственности (кто платит штраф 500 000 ₽ при сбое передачи данных).
+          <div class="law-cite">⚖️ ст. 18.1 ФЗ «О рекламе», ст. 14.3 КоАП РФ</div>
+        </div>
+        <div class="block-label">3 уточняющих вопроса до ответа</div>
+        <div class="questions-box">
+          <ul class="questions-list">
+            <li>Какой формат интеграции (пост, репост, нативная интеграция, бартер)?</li>
+            <li>Кто регистрирует креатив в ОРД (рекламодатель, агентство или блогер)?</li>
+            <li>Срок размещения (навсегда, 24/48 часов с последующим удалением)?</li>
+          </ul>
+        </div>
+        <button class="copy-prompt-btn" onclick="copyPrompt('Маркировка рекламы: составь пункт договора о передаче обязанности маркировки и регистрации токена в ОРД на блогера.')">📋 Скопировать шаблон промпта</button>
+      </div>
+
+    </div>
+
+    <!-- Архитектура и воронка MiniApp -->
+    <div class="arch-section">
+      <div class="arch-title">🏗️ Архитектура интерактивного стартового меню Mini App</div>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        Чтобы конвертировать пользователя за 60 секунд, стартовое меню Mini App разделяется не по типам кодексов («Гражданское право»), а по жизненным сценариям:
+      </p>
+
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-h">Выбор сценария (1 тап)</div>
+          <div class="flow-p">Пользователь выбирает плитку боли: «Мне не платят», «Проверить договор», «Спор по работе/аренде».</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-h">Квиз из 3 селекторов</div>
+          <div class="flow-p">Вместо длинных простыней текста — 3 кнопки быстрого выбора параметров сделки и статуса сторон.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-h">Генерация + RAG</div>
+          <div class="flow-p">DeepSeek генерирует структуру, Claude Sonnet проверяет риски с опорой на актуальные статьи законов РФ.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div class="flow-h">Выдача + Допродажа</div>
+          <div class="flow-p">Превью результата + экспорт в DOCX/PDF без водяного знака при переходе на Pro-тариф.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="copied-toast" id="toast">Шаблон промпта скопирован!</div>
+
+  <script>
+    // Фильтрация карточек
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          if (filter === 'all') {
+            card.style.display = 'flex';
+          } else {
+            const cats = card.getAttribute('data-cat') || '';
+            card.style.display = cats.includes(filter) ? 'flex' : 'none';
+          }
+        });
+      });
+    });
+
+    // Копирование промпта
+    function copyPrompt(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+  </script>
+</body>
+</html>
